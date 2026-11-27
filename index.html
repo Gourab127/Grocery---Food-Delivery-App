@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MexGrid App Studio | Grocery & Food Delivery App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.26), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(249, 115, 22, 0.24), transparent 42%),
+        radial-gradient(circle at 50% 96%, rgba(245, 158, 11, 0.16), transparent 50%),
+        #030807;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .stage-3d-card {
+      transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .stage-3d-card:hover {
+      transform: translateY(-8px) scale(1.015);
+      box-shadow: 0 24px 44px -12px rgba(16, 185, 129, 0.42), 0 12px 24px -8px rgba(249, 115, 22, 0.28);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <!-- Mobile-First Quick-Commerce & Food Header -->
+  <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-xl border-b border-emerald-500/35 px-3.5 py-2.5 shadow-xl">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-2xl bg-gradient-to-br from-emerald-500 via-lime-500 to-orange-500 flex items-center justify-center text-slate-950 font-black text-base sm:text-lg shadow-lg shadow-emerald-500/30">
+          <i class="fas fa-motorcycle"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-black tracking-wide text-white truncate">
+            MEXGRID APP STUDIO • FRESHBITES
+          </div>
+          <div class="text-[11px] font-bold text-emerald-300 truncate">
+            Grocery & Food Delivery App • 3D/4D Real Store
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="switchTab('tabCart')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 cursor-pointer">
+          <i class="fas fa-basket-shopping mr-1"></i> Basket (<span id="headerBasketCount">2</span>)
+        </button>
+        <button type="button" onclick="openOfferInbox()" class="px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-black bg-gradient-to-r from-orange-500 to-amber-400 text-slate-950 shadow hover:opacity-95 transition cursor-pointer">
+          <i class="fas fa-tags mr-1"></i> Offer
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right Side Quick Dock -->
+  <aside class="hidden sm:flex fixed right-3 top-1/2 -translate-y-1/2 z-40 flex-col gap-2 bg-slate-900/95 border border-emerald-500/35 p-2 rounded-2xl shadow-2xl">
+    <button type="button" onclick="switchTab('tabMarket')" title="Grocery & Food" class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white text-sm flex items-center justify-center transition cursor-pointer">
+      <i class="fas fa-utensils"></i>
+    </button>
+    <button type="button" onclick="switchTab('tabCart')" title="Basket & Live Tracker" class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-slate-950 text-sm flex items-center justify-center transition cursor-pointer">
+      <i class="fas fa-basket-shopping"></i>
+    </button>
+    <button type="button" onclick="switchTab('tabWallet')" title="Wallet (Deposit/Withdraw)" class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white text-sm flex items-center justify-center transition cursor-pointer">
+      <i class="fas fa-wallet"></i>
+    </button>
+    <button type="button" onclick="openOfferInbox()" title="Offer & Plans" class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 text-sm flex items-center justify-center transition cursor-pointer">
+      <i class="fas fa-tags"></i>
+    </button>
+  </aside>
+
+  <main class="max-w-6xl mx-auto px-3.5 sm:px-4 pt-4">
+
+    <!-- ==================== TAB 1: GROCERY & FOOD STOREFRONT ==================== -->
+    <section id="tabMarket" class="space-y-4">
+
+      <!-- Express Delivery Hero Banner with Live Address & ETA Selector -->
+      <div class="rounded-3xl bg-gradient-to-br from-emerald-600/25 via-slate-900 to-orange-600/25 border border-emerald-400/45 p-4 sm:p-6 shadow-2xl">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/45">
+              <i class="fas fa-bolt text-amber-300"></i> 3D/4D REAL GROCERY & HOT FOOD • 12-MIN DELIVERY
+            </div>
+            <h1 class="text-xl sm:text-3xl font-black text-white leading-tight">
+              Daily Groceries, Staples, Dairy & Hot Meals in One Express App
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed">
+              Shop real everyday essentials—Basmati rice, cooking oil, farm vegetables & fruits, milk & eggs, tea & dry fruits, household care, plus hot restaurant meals—presented in ultra-sharp 3D/4D studio stages.
+            </p>
+          </div>
+
+          <!-- Delivery Zone Switcher -->
+          <div class="rounded-2xl bg-slate-950/85 border border-orange-400/40 p-3.5 sm:min-w-[270px] space-y-2">
+            <div class="text-[10px] font-extrabold uppercase text-orange-300">
+              <i class="fas fa-location-dot mr-1"></i> Active Delivery Hub
+            </div>
+            <select id="deliveryZoneSelect" onchange="updateDeliveryEta()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-bold text-white">
+              <option value="12 Mins • Sector 5 Express Mart">Sector 5 Express Mart (12 Mins)</option>
+              <option value="15 Mins • Salt Lake Fresh Hub">Salt Lake Fresh Hub (15 Mins)</option>
+              <option value="18 Mins • New Town Kitchens">New Town Kitchens (18 Mins)</option>
+            </select>
+            <div id="liveEtaBanner" class="text-[11px] font-extrabold text-emerald-300">
+              Rider Ready • 12 Mins • Sector 5 Express Mart
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-2xl bg-slate-950/75 border border-emerald-400/25 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+          <span class="text-slate-200 font-semibold">
+            <i class="fas fa-shield-halved text-emerald-400 mr-1"></i>
+            <strong class="text-white">100% Genuine System</strong> • 50% Now & 50% After Delivery
+          </span>
+          <span class="text-amber-300 font-bold">
+            <i class="fas fa-award mr-1"></i> 3-Year Free Support on Delivered Features (New features/add-ons extra)
+          </span>
+        </div>
+      </div>
+
+      <!-- 4 Colorful Quick-Commerce KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-2xl bg-gradient-to-br from-emerald-600/25 to-slate-900 border border-emerald-400/45 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-emerald-300">DELIVERY SPEED</span>
+            <i class="fas fa-stopwatch text-emerald-400"></i>
+          </div>
+          <div class="text-lg sm:text-2xl font-black text-white mt-1">12 Mins</div>
+          <div class="text-[10px] text-emerald-200 mt-0.5">Live rider dispatch</div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-orange-600/25 to-slate-900 border border-orange-400/45 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-orange-300">BASKET TOTAL</span>
+            <i class="fas fa-basket-shopping text-orange-400"></i>
+          </div>
+          <div id="kpiBasketTotal" class="text-lg sm:text-2xl font-black text-white mt-1">$24.50</div>
+          <div id="kpiBasketSub" class="text-[10px] text-orange-200 mt-0.5">2 items in basket</div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-sky-600/25 to-slate-900 border border-sky-400/45 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-sky-300">WALLET BALANCE</span>
+            <i class="fas fa-wallet text-sky-400"></i>
+          </div>
+          <div id="kpiFoodWallet" class="text-lg sm:text-2xl font-black text-white mt-1">$220.00</div>
+          <div class="text-[10px] text-sky-200 mt-0.5">Deposit & withdraw ready</div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-amber-500/25 to-slate-900 border border-amber-400/45 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-amber-300">ACTIVE ORDERS</span>
+            <i class="fas fa-motorcycle text-amber-400"></i>
+          </div>
+          <div id="kpiFoodOrders" class="text-lg sm:text-2xl font-black text-white mt-1">1 En Route</div>
+          <div class="text-[10px] text-amber-200 mt-0.5">Live tracking enabled</div>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills (Real Grocery + Hot Food) -->
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="fCatALL" onclick="filterFoodCat('ALL')" class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white cursor-pointer">
+            All Grocery & Food (8)
+          </button>
+          <button type="button" id="fCatStaples" onclick="filterFoodCat('Staples')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-950 text-slate-300 border border-slate-700 hover:border-amber-400 cursor-pointer">
+            Rice, Oil & Spices
+          </button>
+          <button type="button" id="fCatFresh" onclick="filterFoodCat('Fresh')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-950 text-slate-300 border border-slate-700 hover:border-emerald-400 cursor-pointer">
+            Fresh Veg & Fruits
+          </button>
+          <button type="button" id="fCatDairy" onclick="filterFoodCat('Dairy')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-950 text-slate-300 border border-slate-700 hover:border-sky-400 cursor-pointer">
+            Dairy, Eggs & Tea
+          </button>
+          <button type="button" id="fCatMeals" onclick="filterFoodCat('Meals')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-950 text-slate-300 border border-slate-700 hover:border-orange-400 cursor-pointer">
+            Hot Meals & Care
+          </button>
+        </div>
+
+        <div id="foodToast" class="text-xs font-extrabold text-emerald-300"></div>
+      </div>
+
+      <!-- 8 Real Grocery & Food Product Cards in 3D/4D Studio Mode -->
+      <div id="foodCatalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Live Rider & Kitchen Tracker Strip -->
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950/25 to-slate-900 border border-emerald-500/35 p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-black text-white">
+            <i class="fas fa-route text-orange-400 mr-2"></i>Live Delivery & Rider Tracker (#FB-8824)
+          </h3>
+          <button type="button" onclick="advanceRiderStage()" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-400/45 cursor-pointer">
+            <i class="fas fa-forward mr-1"></i> Simulate Next Delivery Step
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-extrabold">
+          <div id="stepPack" class="rounded-xl py-2.5 px-2 bg-emerald-500/20 text-emerald-300 border border-emerald-400/50">
+            1. Packed & Sealed
+          </div>
+          <div id="stepRide" class="rounded-xl py-2.5 px-2 bg-orange-500/20 text-orange-300 border border-orange-400/50">
+            2. Rider On The Way
+          </div>
+          <div id="stepDoor" class="rounded-xl py-2.5 px-2 bg-slate-950 text-slate-400 border border-slate-800">
+            3. Delivered at Door
+          </div>
+        </div>
+
+        <div id="foodActivityFeed" class="space-y-2 text-xs">
+          <div class="rounded-xl bg-slate-950/85 border border-orange-500/30 px-3 py-2.5 flex items-center justify-between gap-2">
+            <span class="text-slate-200">Rider Aravind picked up Order #FB-8824 • Arriving in 7 mins</span>
+            <span class="font-extrabold text-orange-400 shrink-0">ON THE WAY</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- English Description Box at the Bottom of Main Page -->
+      <div id="foodDescBox" class="rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950/25 to-slate-900 border border-emerald-400/45 p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-black text-white">
+            <i class="fas fa-circle-info text-emerald-400 mr-2"></i>Grocery & Food Delivery App — Description Box
+          </h2>
+          <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/45">
+            20% OFF Today • 50% Now / 50% After Delivery
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-gradient-to-br from-emerald-600/20 to-slate-950 border border-emerald-400/35 p-3.5">
+            <h3 class="text-xs font-black text-emerald-300 uppercase">What Type of App Is This?</h3>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              A complete Grocery & Food Delivery App with 3D/4D studio product displays for real daily staples, fresh produce, dairy, household items, and hot meals.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-orange-600/20 to-slate-950 border border-orange-400/35 p-3.5">
+            <h3 class="text-xs font-black text-orange-300 uppercase">What Is It Useful For?</h3>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              Enables customers to shop kitchen essentials and restaurant meals together, track rider delivery stages live, and manage wallet payments.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-sky-600/20 to-slate-950 border border-sky-400/35 p-3.5">
+            <h3 class="text-xs font-black text-sky-300 uppercase">Where Can You Use It?</h3>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              Ideal for supermarkets, 10-minute quick-commerce grocery apps, cloud kitchens, multi-vendor food delivery, and local kirana digital stores.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-amber-600/20 to-slate-950 border border-amber-400/35 p-3.5">
+            <h3 class="text-xs font-black text-amber-300 uppercase">3-Year Support & Add-Ons</h3>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              Any bug or issue in delivered features is fixed free for 3 years; brand-new features or extra add-ons are charged separately.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BASKET & INSTANT ORDER ==================== -->
+    <section id="tabCart" class="hidden space-y-4">
+      <div class="rounded-3xl bg-slate-900/95 border border-orange-500/35 p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-white">
+              <i class="fas fa-basket-shopping text-orange-400 mr-2"></i>Express Grocery & Food Basket
+            </h2>
+            <p class="text-xs text-slate-300 mt-0.5">Adjust grocery & meal quantities and dispatch an express order.</p>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-orange-500/20 border border-orange-400/45 text-right">
+            <div class="text-[10px] font-extrabold uppercase text-orange-200">Basket Total</div>
+            <div id="basketTabSubtotal" class="text-lg sm:text-xl font-black text-orange-300">$24.50</div>
+          </div>
+        </div>
+
+        <div id="foodBasketList" class="space-y-3"></div>
+
+        <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="text-xs text-slate-300">
+            Wallet Balance: <strong id="basketTabWallet" class="text-emerald-300">$220.00</strong> • Free Express Delivery applied.
+          </div>
+          <button type="button" onclick="checkoutFoodBasket()" class="px-5 py-3 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg hover:opacity-95 transition cursor-pointer">
+            <i class="fas fa-motorcycle mr-1"></i> Place Express Order
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: WALLET (DEPOSIT & WITHDRAW) ==================== -->
+    <section id="tabWallet" class="hidden space-y-4">
+      <div class="rounded-3xl bg-slate-900/95 border border-emerald-500/35 p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-white">
+              <i class="fas fa-wallet text-emerald-400 mr-2"></i>FreshBites Wallet — Deposit & Withdraw
+            </h2>
+            <p class="text-xs text-slate-300 mt-0.5">Top up your delivery wallet or withdraw available balance.</p>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-emerald-500/20 border border-emerald-400/45 text-right">
+            <div class="text-[10px] font-extrabold uppercase text-emerald-200">Wallet Balance</div>
+            <div id="walletTabBal" class="text-lg sm:text-xl font-black text-emerald-300">$220.00</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-gradient-to-br from-emerald-600/20 via-teal-950/40 to-slate-950 border border-emerald-400/45 p-4 space-y-3">
+            <h3 class="text-base font-black text-emerald-300"><i class="fas fa-arrow-down mr-1.5"></i>Deposit Funds</h3>
+            <div>
+              <label class="text-xs font-bold text-slate-300">Payment Channel</label>
+              <select id="fbDepChan" class="w-full mt-1 rounded-xl bg-slate-950 border border-emerald-500/40 px-3 py-2.5 text-xs text-white">
+                <option value="UPI / INR Instant">UPI / INR Instant</option>
+                <option value="USDT (TRC20 / BEP20)">USDT (TRC20 / BEP20)</option>
+                <option value="Debit / Credit Card">Debit / Credit Card</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-300">Deposit Amount ($)</label>
+              <input type="number" id="fbDepAmt" placeholder="e.g. 50" class="w-full mt-1 rounded-xl bg-slate-950 border border-emerald-500/40 px-3 py-2.5 text-sm text-white" />
+            </div>
+            <button type="button" onclick="doFoodDeposit()" class="w-full py-3 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg hover:opacity-95 transition cursor-pointer">
+              <i class="fas fa-plus-circle mr-1"></i> Deposit Now
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-orange-600/20 via-amber-950/40 to-slate-950 border border-orange-400/45 p-4 space-y-3">
+            <h3 class="text-base font-black text-orange-300"><i class="fas fa-arrow-up mr-1.5"></i>Withdraw Funds</h3>
+            <div>
+              <label class="text-xs font-bold text-slate-300">Payout Channel</label>
+              <select id="fbWdChan" class="w-full mt-1 rounded-xl bg-slate-950 border border-orange-500/40 px-3 py-2.5 text-xs text-white">
+                <option value="UPI / INR Instant">UPI / INR Instant</option>
+                <option value="USDT (TRC20 / BEP20)">USDT (TRC20 / BEP20)</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-300">Withdraw Amount ($)</label>
+              <input type="number" id="fbWdAmt" placeholder="e.g. 30" class="w-full mt-1 rounded-xl bg-slate-950 border border-orange-500/40 px-3 py-2.5 text-sm text-white" />
+            </div>
+            <button type="button" onclick="doFoodWithdraw()" class="w-full py-3 rounded-xl text-xs font-black bg-gradient-to-r from-orange-500 to-amber-400 text-slate-950 shadow-lg hover:opacity-95 transition cursor-pointer">
+              <i class="fas fa-paper-plane mr-1"></i> Withdraw Now
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Delivery Wallet & Order Ledger</h3>
+          <div id="foodWalletLedger" class="space-y-2 text-xs">
+            <div class="rounded-xl bg-slate-950/85 border border-emerald-500/30 px-3.5 py-2.5 flex items-center justify-between">
+              <span class="text-slate-200"><strong class="text-emerald-300">[DEPOSIT]</strong> Opening Demo Delivery Wallet</span>
+              <span class="font-extrabold text-emerald-400">+$220.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Styled App Footer Card -->
+    <footer class="mt-6 rounded-3xl bg-gradient-to-b from-slate-900/95 to-slate-950 border border-emerald-500/30 px-5 py-6 text-center shadow-xl">
+      <div class="text-lg font-black text-white tracking-tight">Grocery & Food Delivery App</div>
+      <div class="text-xs text-slate-400 mt-1">MexGrid App Studio • 3D/4D Real Grocery & Hot Meal Delivery Demo</div>
+      <div class="flex flex-wrap items-center justify-center gap-5 mt-4 text-xs font-bold text-slate-300">
+        <button type="button" onclick="switchTab('tabMarket')" class="hover:text-emerald-300 transition cursor-pointer">Store & Menu</button>
+        <button type="button" onclick="switchTab('tabCart')" class="hover:text-orange-300 transition cursor-pointer">Basket</button>
+        <button type="button" onclick="openOfferInbox()" class="hover:text-amber-300 transition cursor-pointer">Offer</button>
+        <button type="button" onclick="scrollToFoodAbout()" class="hover:text-sky-300 transition cursor-pointer">About</button>
+      </div>
+      <div class="text-[11px] text-slate-500 mt-4">© 2026 MexGrid App Studio. All Rights Reserved.</div>
+    </footer>
+  </main>
+
+  <!-- ==================== OFFER INBOX POPUP MODAL ==================== -->
+  <div id="offerModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3 overflow-y-auto">
+    <div class="w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl bg-slate-950 border border-emerald-500/50 p-5 sm:p-6 relative shadow-2xl">
+      <button type="button" onclick="closeOfferInbox()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center cursor-pointer">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="pr-10">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/45">
+          20% OFF TODAY • INR (₹) & CRYPTO (USDT) • 3-YEAR FREE SUPPORT
+        </span>
+        <h2 class="text-xl sm:text-2xl font-black text-white mt-2">Grocery & Food Delivery App — Plans & Offer</h2>
+        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+          <strong class="text-white">Payment Rule:</strong> Pay 50% now and 50% after delivery.
+          <strong class="text-white">3-Year Support Rule:</strong> Any bug or issue in delivered features is fixed free for 3 years; brand-new features or extra add-ons requested later are charged separately.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 mt-4">
+        <span class="text-xs font-bold text-slate-400 mr-1">Checkout Currency:</span>
+        <button type="button" id="currBtnINR" onclick="changeCurrency('INR')" class="px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white cursor-pointer">
+          Pay in INR (₹)
+        </button>
+        <button type="button" id="currBtnCRYPTO" onclick="changeCurrency('CRYPTO')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer">
+          Pay in Crypto (USDT)
+        </button>
+      </div>
+
+      <div id="offerTiersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4"></div>
+
+      <div class="mt-5 rounded-2xl bg-gradient-to-r from-slate-900 via-emerald-950/35 to-slate-900 border border-emerald-500/40 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div id="selectedOfferSummary" class="text-xs sm:text-sm font-black text-emerald-300"></div>
+          <div class="text-[11px] text-slate-300 mt-0.5">100% Genuine • 50% Now / 50% After Delivery • 3-Year Free Support on Delivered Features</div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="orderSelectedOffer()" class="px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md hover:opacity-95 transition cursor-pointer">
+            <i class="fab fa-whatsapp mr-1"></i> Order Now
+          </button>
+          <button type="button" onclick="paySelectedOffer()" class="px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-orange-500 to-amber-400 text-slate-950 shadow-md hover:opacity-95 transition cursor-pointer">
+            <i class="fas fa-qrcode mr-1"></i> Pay Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fallback Pay Modal -->
+  <div id="fallbackPayModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3">
+    <div class="w-full max-w-md rounded-3xl bg-slate-950 border border-emerald-500/50 p-5 relative shadow-2xl">
+      <button type="button" onclick="closeFallbackPay()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-white flex items-center justify-center cursor-pointer">
+        <i class="fas fa-times"></i>
+      </button>
+      <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/45">
+        PAY GATEWAY HANDOFF
+      </span>
+      <h3 class="text-lg font-black text-white mt-2">Proceed to Pay</h3>
+      <p id="fallbackPayMessage" class="text-xs text-slate-300 mt-2 leading-relaxed"></p>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <button type="button" onclick="orderSelectedOffer()" class="px-4 py-2 rounded-xl text-xs font-black bg-emerald-600 text-white cursor-pointer">
+          <i class="fab fa-whatsapp mr-1"></i> Confirm via WhatsApp
+        </button>
+        <button type="button" onclick="closeFallbackPay()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur-xl border-t border-emerald-500/35 px-2.5 py-2">
+    <div class="max-w-2xl mx-auto grid grid-cols-5 gap-1.5">
+      <button type="button" id="nav_tabMarket" onclick="switchTab('tabMarket')" class="py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-white cursor-pointer">
+        <i class="fas fa-utensils"></i><span>Store</span>
+      </button>
+      <button type="button" id="nav_tabCart" onclick="switchTab('tabCart')" class="py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-slate-900 text-slate-300 hover:text-white cursor-pointer">
+        <i class="fas fa-basket-shopping"></i><span>Basket</span>
+      </button>
+      <button type="button" id="nav_tabWallet" onclick="switchTab('tabWallet')" class="py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-slate-900 text-slate-300 hover:text-white cursor-pointer">
+        <i class="fas fa-wallet"></i><span>Wallet</span>
+      </button>
+      <button type="button" onclick="scrollToFoodAbout()" class="py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-slate-900 text-slate-300 hover:text-white cursor-pointer">
+        <i class="fas fa-info-circle"></i><span>About</span>
+      </button>
+      <button type="button" onclick="openOfferInbox()" class="py-2 px-1 rounded-xl text-[11px] font-black flex flex-col items-center gap-0.5 bg-gradient-to-r from-orange-500 to-amber-400 text-slate-950 cursor-pointer">
+        <i class="fas fa-tags"></i><span>Offer</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const COMPANY_NAME = "MexGrid App Studio";
+    const APP_TITLE = "Grocery & Food Delivery App";
+    const FALLBACK_WA = "919876543210";
+
+    const FOOD_PLANS = [
+      {
+        id: "basic",
+        name: "Basic",
+        badge: "QUICK GROCERY & MENU STORE",
+        gradient: "from-emerald-600/25 via-teal-950/60 to-slate-900 border-emerald-400/50",
+        desc: "Real grocery & meal catalog, 3D/4D studio cards, delivery zone ETA & mobile basket.",
+        inrReg: 18000, inrOff: 14400,
+        usdtReg: 240, usdtOff: 192
+      },
+      {
+        id: "middle",
+        name: "Middle",
+        badge: "LIVE BASKET, RIDER TRACKER & WALLET",
+        gradient: "from-orange-600/25 via-amber-950/60 to-slate-900 border-orange-400/60",
+        desc: "Unified grocery + meal basket, live rider progress tracker & deposit/withdraw wallet.",
+        inrReg: 32500, inrOff: 26000,
+        usdtReg: 435, usdtOff: 348
+      },
+      {
+        id: "full",
+        name: "Full",
+        badge: "COMPLETE QUICK-COMMERCE & FOOD SUITE",
+        gradient: "from-sky-600/25 via-indigo-950/60 to-slate-900 border-sky-400/55",
+        desc: "Full multi-hub quick-commerce storefront, rider dispatch simulation & instant order flow.",
+        inrReg: 50000, inrOff: 40000,
+        usdtReg: 665, usdtOff: 532
+      }
+    ];
+
+    // Ultra-Sharp 3D/4D Studio Renderer for Real Grocery & Food Products
+    function render3D4DRealGrocery(cfg) {
+      const c = document.createElement("canvas");
+      c.width = 1200;
+      c.height = 760;
+      const ctx = c.getContext("2d");
+
+      // 4D Deep Studio Backdrop
+      const bg = ctx.createRadialGradient(600, 300, 60, 600, 380, 720);
+      bg.addColorStop(0, cfg.glow);
+      bg.addColorStop(0.55, "#0a1312");
+      bg.addColorStop(1, "#020505");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1200, 760);
+
+      // 4D Orbital Light Ring
+      ctx.save();
+      ctx.translate(600, 345);
+      ctx.rotate(-0.15);
+      ctx.strokeStyle = cfg.accent + "66";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 340, 112, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Ground Contact Shadow
+      const sh = ctx.createRadialGradient(600, 540, 30, 600, 540, 320);
+      sh.addColorStop(0, "rgba(0,0,0,0.85)");
+      sh.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = sh;
+      ctx.beginPath();
+      ctx.ellipse(600, 540, 320, 44, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 3D Floating Pedestal Disc
+      ctx.fillStyle = "#1e293b";
+      ctx.beginPath();
+      ctx.ellipse(600, 455, 260, 68, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = cfg.accent;
+      ctx.stroke();
+
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.ellipse(600, 444, 226, 54, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (cfg.type === "rice") {
+        // 3D Basmati Rice Bag + Golden Dal Bowl
+        const bag = ctx.createLinearGradient(415, 175, 625, 445);
+        bag.addColorStop(0, "#fef3c7");
+        bag.addColorStop(1, "#d97706");
+        ctx.fillStyle = bag;
+        ctx.beginPath(); ctx.roundRect(425, 180, 185, 255, 28); ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = "#ffffff"; ctx.stroke();
+
+        ctx.fillStyle = "#065f46";
+        ctx.fillRect(425, 250, 185, 86);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 26px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("ROYAL BASMATI", 517, 292);
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "800 20px system-ui, sans-serif";
+        ctx.fillText("5 KG AGED RICE", 517, 322);
+
+        // 3D Spice/Dal Jar beside bag
+        const jar = ctx.createLinearGradient(640, 255, 775, 440);
+        jar.addColorStop(0, "#fbbf24");
+        jar.addColorStop(1, "#b45309");
+        ctx.fillStyle = jar;
+        ctx.beginPath(); ctx.roundRect(645, 260, 130, 175, 26); ctx.fill();
+        ctx.fillStyle = "#1e293b";
+        ctx.beginPath(); ctx.roundRect(655, 240, 110, 26, 10); ctx.fill();
+      } else if (cfg.type === "oil") {
+        // 3D Sunflower Cooking Oil Can + Pure Ghee Jar
+        const can = ctx.createLinearGradient(420, 165, 600, 440);
+        can.addColorStop(0, "#fde047");
+        can.addColorStop(1, "#eab308");
+        ctx.fillStyle = can;
+        ctx.beginPath(); ctx.roundRect(430, 175, 165, 260, 32); ctx.fill();
+        ctx.lineWidth = 3.5; ctx.strokeStyle = "#ffffff"; ctx.stroke();
+
+        ctx.fillStyle = "#15803d";
+        ctx.beginPath(); ctx.roundRect(450, 245, 125, 95, 16); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 24px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("PURE OIL", 512, 288);
+        ctx.font = "800 18px system-ui, sans-serif";
+        ctx.fillText("1L + GHEE", 512, 316);
+
+        // Golden Ghee Jar
+        const ghee = ctx.createRadialGradient(690, 315, 15, 710, 355, 100);
+        ghee.addColorStop(0, "#fef08a");
+        ghee.addColorStop(1, "#ca8a04");
+        ctx.fillStyle = ghee;
+        ctx.beginPath(); ctx.roundRect(635, 275, 145, 160, 30); ctx.fill();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.stroke();
+      } else if (cfg.type === "veg") {
+        // 3D Fresh Vegetables (Tomatoes, Potato, Spinach, Carrot)
+        const orb = (x, y, r, c1, c2) => {
+          const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+          g.addColorStop(0, c1); g.addColorStop(1, c2);
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        };
+        orb(485, 360, 74, "#ef4444", "#991b1b"); // Tomato
+        orb(705, 362, 70, "#eab308", "#a16207"); // Potato/Lemon
+        orb(595, 310, 88, "#22c55e", "#14532d"); // Fresh Greens
+        orb(595, 388, 64, "#f97316", "#9a3412"); // Carrot/Onion
+      } else if (cfg.type === "fruit") {
+        // 3D Fresh Apples, Oranges & Bananas
+        const orb = (x, y, r, c1, c2) => {
+          const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+          g.addColorStop(0, c1); g.addColorStop(1, c2);
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        };
+        orb(490, 355, 76, "#fb7185", "#be123c"); // Red Apple
+        orb(700, 355, 76, "#fb923c", "#c2410c"); // Orange
+        orb(595, 315, 84, "#facc15", "#a16207"); // Mango/Banana
+      } else if (cfg.type === "dairy") {
+        // 3D Farm Milk Carton + Egg Tray + Brown Bread
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath(); ctx.roundRect(435, 180, 130, 250, 24); ctx.fill();
+        ctx.lineWidth = 3.5; ctx.strokeStyle = "#38bdf8"; ctx.stroke();
+        ctx.fillStyle = "#0284c7";
+        ctx.fillRect(435, 255, 130, 78);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 24px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("A2 MILK", 500, 302);
+
+        // Egg & Bread Box
+        const bread = ctx.createLinearGradient(600, 275, 775, 430);
+        bread.addColorStop(0, "#fde68a");
+        bread.addColorStop(1, "#b45309");
+        ctx.fillStyle = bread;
+        ctx.beginPath(); ctx.roundRect(600, 285, 175, 145, 38); ctx.fill();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.stroke();
+      } else if (cfg.type === "tea") {
+        // 3D Assam Tea Pack + Roasted Almonds/Cashews Jar
+        const tea = ctx.createLinearGradient(425, 185, 595, 435);
+        tea.addColorStop(0, "#34d399");
+        tea.addColorStop(1, "#065f46");
+        ctx.fillStyle = tea;
+        ctx.beginPath(); ctx.roundRect(430, 190, 165, 240, 26); ctx.fill();
+        ctx.lineWidth = 3.5; ctx.strokeStyle = "#ffffff"; ctx.stroke();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 25px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("ASSAM TEA", 512, 305);
+
+        const nuts = ctx.createLinearGradient(625, 245, 775, 435);
+        nuts.addColorStop(0, "#fbbf24");
+        nuts.addColorStop(1, "#92400e");
+        ctx.fillStyle = nuts;
+        ctx.beginPath(); ctx.roundRect(625, 250, 148, 180, 28); ctx.fill();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.stroke();
+      } else if (cfg.type === "biryani") {
+        // 3D Royal Handi Biryani Pot with Steam Glow
+        const pot = ctx.createRadialGradient(560, 310, 30, 600, 355, 180);
+        pot.addColorStop(0, "#fb923c");
+        pot.addColorStop(1, "#9a3412");
+        ctx.fillStyle = pot;
+        ctx.beginPath();
+        ctx.ellipse(600, 365, 175, 85, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = "#fde047"; ctx.stroke();
+
+        // Saffron Rice Mound
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath();
+        ctx.ellipse(600, 325, 145, 48, 0, Math.PI, 0, false);
+        ctx.fill();
+      } else {
+        // 3D Household Detergent & Dishwash Pack
+        const det = ctx.createLinearGradient(430, 175, 605, 435);
+        det.addColorStop(0, "#60a5fa");
+        det.addColorStop(1, "#1e40af");
+        ctx.fillStyle = det;
+        ctx.beginPath(); ctx.roundRect(435, 180, 165, 250, 28); ctx.fill();
+        ctx.lineWidth = 3.5; ctx.strokeStyle = "#ffffff"; ctx.stroke();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 24px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("WASH PRO", 517, 300);
+
+        const liq = ctx.createLinearGradient(630, 225, 765, 435);
+        liq.addColorStop(0, "#34d399");
+        liq.addColorStop(1, "#047857");
+        ctx.fillStyle = liq;
+        ctx.beginPath(); ctx.roundRect(630, 230, 130, 200, 30); ctx.fill();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.stroke();
+      }
+
+      // Bottom Caption Pill inside Artwork
+      ctx.fillStyle = "rgba(3, 7, 18, 0.90)";
+      ctx.beginPath();
+      ctx.roundRect(245, 616, 710, 94, 24);
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = cfg.accent;
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 33px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(cfg.title, 600, 658);
+
+      ctx.fillStyle = cfg.accent;
+      ctx.font = "800 20px system-ui, sans-serif";
+      ctx.fillText(cfg.subtitle, 600, 690);
+
+      return c.toDataURL("image/png");
+    }
+
+    const FOOD_ITEMS = [
+      {
+        id: "gf1", cat: "Staples", badge: "STAPLES • 5KG", name: "Royal Basmati Rice & Dal",
+        desc: "Aged long-grain Basmati rice (5kg) with protein-rich yellow moong & masoor dal.", price: 14.50,
+        img: render3D4DRealGrocery({ type: "rice", accent: "#f59e0b", glow: "rgba(245,158,11,0.38)", title: "ROYAL BASMATI RICE & DAL", subtitle: "DAILY KITCHEN STAPLES • 12-MIN DELIVERY" })
+      },
+      {
+        id: "gf2", cat: "Staples", badge: "COOKING OIL", name: "Sunflower Oil & Pure Ghee",
+        desc: "Cold-filtered light sunflower cooking oil (1L) paired with aromatic cow ghee.", price: 11.50,
+        img: render3D4DRealGrocery({ type: "oil", accent: "#eab308", glow: "rgba(234,179,8,0.38)", title: "SUNFLOWER OIL & PURE GHEE", subtitle: "HEART-HEALTHY COOKING ESSENTIALS" })
+      },
+      {
+        id: "gf3", cat: "Fresh", badge: "FARM FRESH", name: "Daily Veggie Basket (3kg)",
+        desc: "Fresh red tomatoes, onions, potatoes, carrots & green spinach picked this morning.", price: 7.50,
+        img: render3D4DRealGrocery({ type: "veg", accent: "#10b981", glow: "rgba(16,185,129,0.38)", title: "DAILY VEGGIE BASKET (3KG)", subtitle: "FARM TO DOOR • HAND-SORTED" })
+      },
+      {
+        id: "gf4", cat: "Fresh", badge: "ORCHARD BOX", name: "Apples, Oranges & Mangoes",
+        desc: "Crisp Kashmir apples, juicy Valencia oranges & sweet seasonal mangoes.", price: 9.50,
+        img: render3D4DRealGrocery({ type: "fruit", accent: "#f97316", glow: "rgba(249,115,22,0.38)", title: "APPLES, ORANGES & MANGOES", subtitle: "VITAMIN FRUIT CRATE • 10-MIN EXPRESS" })
+      },
+      {
+        id: "gf5", cat: "Dairy", badge: "MORNING PACK", name: "A2 Milk, Farm Eggs & Bread",
+        desc: "Chilled pure A2 milk (1L), 12 farm fresh brown eggs & whole wheat sandwich loaf.", price: 8.50,
+        img: render3D4DRealGrocery({ type: "dairy", accent: "#38bdf8", glow: "rgba(56,189,248,0.38)", title: "A2 MILK, FARM EGGS & BREAD", subtitle: "BREAKFAST ESSENTIALS • CHILLED" })
+      },
+      {
+        id: "gf6", cat: "Dairy", badge: "TEA & NUTS", name: "Assam Gold Tea & Dry Fruits",
+        desc: "Strong Assam garden tea leaves with premium California almonds & cashews.", price: 12.00,
+        img: render3D4DRealGrocery({ type: "tea", accent: "#34d399", glow: "rgba(52,211,153,0.38)", title: "ASSAM GOLD TEA & DRY FRUITS", subtitle: "PREMIUM PANTRY • FRESHLY PACKED" })
+      },
+      {
+        id: "gf7", cat: "Meals", badge: "HOT • 15 MIN", name: "Royal Dum Biryani Handi",
+        desc: "Aromatic saffron basmati biryani slow-cooked in clay handi with raita & salan.", price: 10.00,
+        img: render3D4DRealGrocery({ type: "biryani", accent: "#fb923c", glow: "rgba(251,146,60,0.40)", title: "ROYAL DUM BIRYANI HANDI", subtitle: "SERVED PIPING HOT • CHEF KITCHEN" })
+      },
+      {
+        id: "gf8", cat: "Meals", badge: "HOME CARE", name: "Detergent & Dishwash Combo",
+        desc: "2kg front/top load fabric detergent powder + lemon grease-fighter dishwash gel.", price: 9.00,
+        img: render3D4DRealGrocery({ type: "care", accent: "#60a5fa", glow: "rgba(96,165,250,0.38)", title: "DETERGENT & DISHWASH COMBO", subtitle: "HOME & KITCHEN CLEANING PACK" })
+      }
+    ];
+
+    let activeCurrency = "INR";
+    let activePlanId = "middle";
+    let activeFoodCat = "ALL";
+    let riderStage = 2;
+
+    let foodWallet = 220.00;
+    let activeOrdersCount = 1;
+    const foodBasket = { gf1: 1, gf7: 1 };
+
+    function formatCurrency(val, mode) {
+      return mode === "INR"
+        ? `₹${Number(val).toLocaleString("en-IN")}`
+        : `${Number(val).toLocaleString("en-US")} USDT`;
+    }
+
+    function getActivePlan() {
+      return FOOD_PLANS.find(p => p.id === activePlanId) || FOOD_PLANS[1];
+    }
+
+    function changeCurrency(mode) {
+      activeCurrency = mode;
+      const isINR = mode === "INR";
+      document.getElementById("currBtnINR").className = isINR
+        ? "px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white cursor-pointer"
+        : "px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer";
+      document.getElementById("currBtnCRYPTO").className = !isINR
+        ? "px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white cursor-pointer"
+        : "px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer";
+      renderOfferPlans();
+    }
+
+    function choosePlan(id) {
+      activePlanId = id;
+      renderOfferPlans();
+    }
+
+    function renderOfferPlans() {
+      const container = document.getElementById("offerTiersGrid");
+      const plan = getActivePlan();
+      const totalOffer = activeCurrency === "INR" ? plan.inrOff : plan.usdtOff;
+      const halfAmt = totalOffer / 2;
+
+      container.innerHTML = FOOD_PLANS.map(item => {
+        const selected = item.id === activePlanId;
+        const inrHalf = item.inrOff / 2;
+        const usdtHalf = item.usdtOff / 2;
+
+        return `
+          <div onclick="choosePlan('${item.id}')" class="rounded-2xl p-4 bg-gradient-to-br ${item.gradient} border transition cursor-pointer flex flex-col justify-between gap-3 ${selected ? "ring-2 ring-white/80 scale-[1.01]" : "opacity-95 hover:opacity-100"}">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-base font-black text-white">${item.name}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/25 text-emerald-200 border border-emerald-400/50">20% OFF</span>
+              </div>
+              <div class="text-[10px] font-extrabold text-amber-300 mt-0.5">${item.badge}</div>
+              <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">${item.desc}</p>
+
+              <div class="mt-3 rounded-xl bg-slate-950/80 border border-white/10 p-3 space-y-2">
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-emerald-300">INR Rate</div>
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-xs line-through text-slate-400">₹${item.inrReg.toLocaleString("en-IN")}</span>
+                    <span class="text-lg font-black text-emerald-300">₹${item.inrOff.toLocaleString("en-IN")}</span>
+                  </div>
+                  <div class="text-[10px] text-slate-300">50% Now: ₹${inrHalf.toLocaleString("en-IN")} • After Delivery: ₹${inrHalf.toLocaleString("en-IN")}</div>
+                </div>
+
+                <div class="border-t border-slate-800 pt-2">
+                  <div class="text-[10px] font-bold uppercase text-orange-300">Crypto Rate</div>
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-xs line-through text-slate-400">${item.usdtReg} USDT</span>
+                    <span class="text-lg font-black text-amber-300">${item.usdtOff} USDT</span>
+                  </div>
+                  <div class="text-[10px] text-slate-300">50% Now: ${usdtHalf} USDT • After Delivery: ${usdtHalf} USDT</div>
+                </div>
+              </div>
+
+              <div class="text-[11px] text-emerald-200 mt-2">
+                3-Year Free Support on Delivered Features (New features/add-ons extra)
+              </div>
+            </div>
+
+            <button type="button" onclick="event.stopPropagation(); choosePlan('${item.id}'); orderSelectedOffer();" class="w-full py-2.5 rounded-xl text-xs font-black transition cursor-pointer ${selected ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg" : "bg-slate-950/90 hover:bg-slate-900 text-white border border-white/15"}">
+              Order Now (${item.name})
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("selectedOfferSummary").innerText =
+        `${plan.name} Selected — ${formatCurrency(totalOffer, activeCurrency)} (20% OFF | 50% Now: ${formatCurrency(halfAmt, activeCurrency)} • 50% After Delivery: ${formatCurrency(halfAmt, activeCurrency)})`;
+    }
+
+    function openOfferInbox() {
+      renderOfferPlans();
+      document.getElementById("offerModal").classList.remove("hidden");
+    }
+
+    function closeOfferInbox() {
+      document.getElementById("offerModal").classList.add("hidden");
+    }
+
+    function openFallbackPay(msg) {
+      document.getElementById("fallbackPayMessage").innerText = msg;
+      document.getElementById("fallbackPayModal").classList.remove("hidden");
+    }
+
+    function closeFallbackPay() {
+      document.getElementById("fallbackPayModal").classList.add("hidden");
+    }
+
+    function getParentWa() {
+      try {
+        if (window.parent && window.parent.globalSettings && window.parent.globalSettings.wa) {
+          return String(window.parent.globalSettings.wa).replace(/[^0-9]/g, "") || FALLBACK_WA;
+        }
+      } catch (_) {}
+      return FALLBACK_WA;
+    }
+
+    function orderSelectedOffer() {
+      const plan = getActivePlan();
+      const totalOffer = activeCurrency === "INR" ? plan.inrOff : plan.usdtOff;
+      const halfAmt = totalOffer / 2;
+      const wa = getParentWa();
+
+      const text =
+        `🚀 *NEW ORDER — ${COMPANY_NAME.toUpperCase()}*\n\n` +
+        `🛒 *App:* ${APP_TITLE}\n` +
+        `📦 *Plan:* ${plan.name} (20% OFF)\n` +
+        `💱 *Currency:* ${activeCurrency === "INR" ? "INR (₹)" : "Crypto (USDT)"}\n` +
+        `💰 *Offer Price:* ${formatCurrency(totalOffer, activeCurrency)}\n` +
+        `💳 *Split:* 50% Now (${formatCurrency(halfAmt, activeCurrency)}) + 50% After Delivery (${formatCurrency(halfAmt, activeCurrency)})\n` +
+        `🛡️ *Support:* 3-Year Free Support on Delivered Features (New features/add-ons charged separately)`;
+
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({
+            type: "ORDER_DEMO_PLAN",
+            company: COMPANY_NAME,
+            app: APP_TITLE,
+            plan: plan.name,
+            currency: activeCurrency,
+            amount: totalOffer
+          }, "*");
+        }
+      } catch (_) {}
+
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function paySelectedOffer() {
+      const plan = getActivePlan();
+      const totalOffer = activeCurrency === "INR" ? plan.inrOff : plan.usdtOff;
+      const halfNow = totalOffer / 2;
+      const label = `${APP_TITLE} — ${plan.name} (${formatCurrency(halfNow, activeCurrency)} 50% Advance of ${formatCurrency(totalOffer, activeCurrency)})`;
+      let handedOff = false;
+
+      try {
+        const frames = [window.parent, window.top].filter(Boolean);
+        for (const frame of frames) {
+          if (typeof frame.openPayModal === "function") {
+            frame.openPayModal(label, halfNow, activeCurrency);
+            handedOff = true;
+            break;
+          }
+          if (typeof frame.openPay === "function") {
+            frame.openPay(label, halfNow, activeCurrency);
+            handedOff = true;
+            break;
+          }
+          if (frame !== window) {
+            frame.postMessage({
+              type: "OPEN_PAY",
+              company: COMPANY_NAME,
+              app: APP_TITLE,
+              plan: plan.name,
+              label: label,
+              amount: halfNow,
+              totalAmount: totalOffer,
+              currency: activeCurrency
+            }, "*");
+          }
+        }
+      } catch (_) {}
+
+      if (!handedOff) {
+        openFallbackPay(
+          `Selected: ${APP_TITLE} (${plan.name} Plan) • 50% Advance Due Now: ${formatCurrency(halfNow, activeCurrency)} (Total Offer: ${formatCurrency(totalOffer, activeCurrency)}). Your parent portal has been signaled via postMessage if hosted inside ${COMPANY_NAME}; you can also confirm via WhatsApp.`
+        );
+      }
+    }
+
+    function updateDeliveryEta() {
+      const val = document.getElementById("deliveryZoneSelect").value;
+      document.getElementById("liveEtaBanner").innerText = "Rider Ready • " + val;
+    }
+
+    function advanceRiderStage() {
+      riderStage = riderStage >= 3 ? 1 : riderStage + 1;
+      const s1 = document.getElementById("stepPack");
+      const s2 = document.getElementById("stepRide");
+      const s3 = document.getElementById("stepDoor");
+
+      s1.className = "rounded-xl py-2.5 px-2 bg-emerald-500/20 text-emerald-300 border border-emerald-400/50";
+      s2.className = riderStage >= 2
+        ? "rounded-xl py-2.5 px-2 bg-orange-500/20 text-orange-300 border border-orange-400/50"
+        : "rounded-xl py-2.5 px-2 bg-slate-950 text-slate-400 border border-slate-800";
+      s3.className = riderStage >= 3
+        ? "rounded-xl py-2.5 px-2 bg-emerald-500/25 text-emerald-200 border border-emerald-400/60"
+        : "rounded-xl py-2.5 px-2 bg-slate-950 text-slate-400 border border-slate-800";
+
+      const msg = riderStage === 1
+        ? "Order #FB-8824 freshly packed & sealed at express hub"
+        : riderStage === 2
+          ? "Rider Aravind picked up Order #FB-8824 • Arriving in 7 mins"
+          : "Order #FB-8824 delivered safely at doorstep!";
+      const tag = riderStage === 1 ? "PACKED" : riderStage === 2 ? "ON THE WAY" : "DELIVERED";
+      addFoodFeed(msg, tag, riderStage !== 2);
+    }
+
+    function getFoodBasketSummary() {
+      let count = 0;
+      let subtotal = 0;
+      for (const [fid, qty] of Object.entries(foodBasket)) {
+        const item = FOOD_ITEMS.find(i => i.id === fid);
+        if (item && qty > 0) {
+          count += qty;
+          subtotal += item.price * qty;
+        }
+      }
+      return { count, subtotal };
+    }
+
+    function syncFoodUI() {
+      const { count, subtotal } = getFoodBasketSummary();
+      document.getElementById("headerBasketCount").innerText = count;
+      document.getElementById("kpiBasketTotal").innerText = "$" + subtotal.toFixed(2);
+      document.getElementById("kpiBasketSub").innerText = `${count} ${count === 1 ? "item" : "items"} in basket`;
+      document.getElementById("kpiFoodWallet").innerText = "$" + foodWallet.toFixed(2);
+      document.getElementById("walletTabBal").innerText = "$" + foodWallet.toFixed(2);
+      document.getElementById("basketTabWallet").innerText = "$" + foodWallet.toFixed(2);
+      document.getElementById("basketTabSubtotal").innerText = "$" + subtotal.toFixed(2);
+      document.getElementById("kpiFoodOrders").innerText = activeOrdersCount + " En Route";
+      renderFoodBasket();
+    }
+
+    function filterFoodCat(cat) {
+      activeFoodCat = cat;
+      const cats = ["ALL", "Staples", "Fresh", "Dairy", "Meals"];
+      cats.forEach(c => {
+        const el = document.getElementById("fCat" + c);
+        if (!el) return;
+        el.className = (c === cat)
+          ? "px-3.5 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white cursor-pointer"
+          : "px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-950 text-slate-300 border border-slate-700 hover:border-emerald-400 cursor-pointer";
+      });
+      renderFoodCatalog();
+    }
+
+    function renderFoodCatalog() {
+      const grid = document.getElementById("foodCatalogGrid");
+      const list = activeFoodCat === "ALL"
+        ? FOOD_ITEMS
+        : FOOD_ITEMS.filter(i => i.cat === activeFoodCat);
+
+      grid.innerHTML = list.map(item => `
+        <div class="stage-3d-card rounded-2xl bg-slate-900/95 border border-slate-800 hover:border-emerald-400/60 overflow-hidden flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="relative bg-slate-950 border-b border-slate-800/80">
+              <img src="${item.img}" alt="${item.name}" class="w-full h-56 sm:h-60 object-cover block" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-black bg-slate-950/85 text-emerald-300 border border-emerald-400/45">
+                ${item.badge}
+              </span>
+            </div>
+
+            <div class="p-4">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm sm:text-base font-black text-white leading-snug">${item.name}</h3>
+                <span class="text-base font-black text-emerald-300 shrink-0">$${item.price.toFixed(2)}</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${item.desc}</p>
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="addFoodBasket('${item.id}')" class="py-2.5 rounded-xl text-xs font-black bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/35 transition cursor-pointer">
+              <i class="fas fa-plus mr-1"></i> Basket
+            </button>
+            <button type="button" onclick="orderFoodNow('${item.id}')" class="py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-orange-500 to-amber-400 text-slate-950 hover:opacity-95 transition cursor-pointer">
+              <i class="fas fa-bolt mr-1"></i> Instant
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderFoodBasket() {
+      const box = document.getElementById("foodBasketList");
+      const entries = Object.entries(foodBasket).filter(([_, qty]) => qty > 0);
+      if (!entries.length) {
+        box.innerHTML = `<div class="rounded-2xl bg-slate-950/80 border border-slate-800 p-5 text-center text-xs text-slate-400">Your basket is empty. Add groceries or hot meals from the Store tab.</div>`;
+        return;
+      }
+
+      box.innerHTML = entries.map(([fid, qty]) => {
+        const item = FOOD_ITEMS.find(i => i.id === fid);
+        if (!item) return "";
+        return `
+          <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <img src="${item.img}" alt="${item.name}" class="w-24 h-16 rounded-xl object-cover shrink-0 border border-slate-800" />
+              <div>
+                <div class="text-xs sm:text-sm font-black text-white">${item.name} <span class="text-[10px] text-emerald-300 font-extrabold">(${item.badge})</span></div>
+                <div class="text-[11px] text-orange-300 font-bold">$${item.price.toFixed(2)} each • Total: $${(item.price * qty).toFixed(2)}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 self-end sm:self-center">
+              <button type="button" onclick="changeFoodQty('${item.id}', -1)" class="w-8 h-8 rounded-lg bg-slate-800 text-white font-black text-xs cursor-pointer">-</button>
+              <span class="px-2.5 text-xs font-black text-white">${qty}</span>
+              <button type="button" onclick="changeFoodQty('${item.id}', 1)" class="w-8 h-8 rounded-lg bg-slate-800 text-white font-black text-xs cursor-pointer">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addFoodFeed(msg, tag, green = true) {
+      const box = document.getElementById("foodActivityFeed");
+      const row = document.createElement("div");
+      row.className = `rounded-xl bg-slate-950/85 border ${green ? "border-emerald-500/35" : "border-orange-500/35"} px-3 py-2.5 flex items-center justify-between gap-2`;
+      row.innerHTML = `<span class="text-slate-200">${msg}</span><span class="font-extrabold ${green ? "text-emerald-400" : "text-orange-400"} shrink-0">${tag}</span>`;
+      box.prepend(row);
+    }
+
+    function addFoodLedger(tag, detail, amtStr, isPos = true) {
+      const box = document.getElementById("foodWalletLedger");
+      const row = document.createElement("div");
+      row.className = `rounded-xl bg-slate-950/85 border ${isPos ? "border-emerald-500/35" : "border-orange-500/35"} px-3.5 py-2.5 flex items-center justify-between gap-2`;
+      row.innerHTML = `
+        <span class="text-slate-200"><strong class="${isPos ? "text-emerald-300" : "text-orange-300"}">[${tag}]</strong> ${detail}</span>
+        <span class="font-extrabold ${isPos ? "text-emerald-400" : "text-orange-400"} shrink-0">${amtStr}</span>
+      `;
+      box.prepend(row);
+    }
+
+    function addFoodBasket(fid) {
+      foodBasket[fid] = (foodBasket[fid] || 0) + 1;
+      const item = FOOD_ITEMS.find(i => i.id === fid);
+      document.getElementById("foodToast").innerText = `Added "${item?.name}" to basket!`;
+      syncFoodUI();
+    }
+
+    function changeFoodQty(fid, delta) {
+      const next = (foodBasket[fid] || 0) + delta;
+      if (next <= 0) delete foodBasket[fid];
+      else foodBasket[fid] = next;
+      syncFoodUI();
+    }
+
+    function orderFoodNow(fid) {
+      const item = FOOD_ITEMS.find(i => i.id === fid);
+      if (!item) return;
+      if (foodWallet < item.price) {
+        alert("Insufficient demo wallet balance. Deposit funds in the Wallet tab first.");
+        return;
+      }
+      foodWallet -= item.price;
+      activeOrdersCount += 1;
+      syncFoodUI();
+      document.getElementById("foodToast").innerText = `Express Order Dispatched: "${item.name}"!`;
+      addFoodFeed(`Express Order: ${item.name} (-$${item.price.toFixed(2)}) • Rider assigned`, "DISPATCHED", false);
+      addFoodLedger("ORDER", `${item.name} (${item.badge})`, `-$${item.price.toFixed(2)}`, false);
+    }
+
+    function checkoutFoodBasket() {
+      const { count, subtotal } = getFoodBasketSummary();
+      if (!count || subtotal <= 0) {
+        alert("Your basket is empty.");
+        return;
+      }
+      if (foodWallet < subtotal) {
+        alert("Insufficient demo wallet balance for this basket total.");
+        return;
+      }
+      foodWallet -= subtotal;
+      activeOrdersCount += 1;
+      Object.keys(foodBasket).forEach(k => delete foodBasket[k]);
+      syncFoodUI();
+      addFoodFeed(`Express Basket (${count} items) dispatched (-$${subtotal.toFixed(2)})`, "ON THE WAY", false);
+      addFoodLedger("ORDER", `Basket Checkout (${count} items)`, `-$${subtotal.toFixed(2)}`, false);
+      alert(`Express Order Dispatched! Total: $${subtotal.toFixed(2)}`);
+    }
+
+    function doFoodDeposit() {
+      const amt = Number(document.getElementById("fbDepAmt").value);
+      const chan = document.getElementById("fbDepChan").value;
+      if (!amt || amt <= 0) {
+        alert("Enter a valid deposit amount.");
+        return;
+      }
+      foodWallet += amt;
+      document.getElementById("fbDepAmt").value = "";
+      syncFoodUI();
+      addFoodLedger("DEPOSIT", `Added via ${chan}`, `+$${amt.toFixed(2)}`, true);
+      addFoodFeed(`Deposited +$${amt.toFixed(2)} (${chan})`, "DEPOSIT", true);
+    }
+
+    function doFoodWithdraw() {
+      const amt = Number(document.getElementById("fbWdAmt").value);
+      const chan = document.getElementById("fbWdChan").value;
+      if (!amt || amt <= 0 || amt > foodWallet) {
+        alert("Enter a valid withdrawal amount within wallet balance.");
+        return;
+      }
+      foodWallet -= amt;
+      document.getElementById("fbWdAmt").value = "";
+      syncFoodUI();
+      addFoodLedger("WITHDRAW", `Sent via ${chan}`, `-$${amt.toFixed(2)}`, false);
+      addFoodFeed(`Withdrew -$${amt.toFixed(2)} (${chan})`, "WITHDRAW", false);
+    }
+
+    function scrollToFoodAbout() {
+      switchTab("tabMarket");
+      setTimeout(() => {
+        document.getElementById("foodDescBox")?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+
+    function switchTab(id) {
+      ["tabMarket", "tabCart", "tabWallet"].forEach(tab => {
+        document.getElementById(tab)?.classList.add("hidden");
+        const navBtn = document.getElementById("nav_" + tab);
+        if (navBtn) {
+          navBtn.className = "py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-slate-900 text-slate-300 hover:text-white cursor-pointer";
+        }
+      });
+      document.getElementById(id)?.classList.remove("hidden");
+      const activeNav = document.getElementById("nav_" + id);
+      if (activeNav) {
+        activeNav.className = "py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-white cursor-pointer";
+      }
+    }
+
+    renderFoodCatalog();
+    syncFoodUI();
+    renderOfferPlans();
+  </script>
+</body>
+</html>
